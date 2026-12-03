@@ -9,6 +9,7 @@
 #   {"azione": "copia-backup"}   copia l'ultimo backup completo in ~/www/DOMINIO/backup-sito-attuale (visibile dal File Manager)
 # Passaggio al nuovo sito (cartella produzione/, generata da sorgente/build_produzione.py):
 #   {"azione": "prova-pubblicazione"}   sola lettura: controlli sulla versione di produzione e sul server
+#   {"azione": "controlla-crawler"}   sola lettura: come risponde il sito ai crawler dei motori e degli assistenti AI (da GitHub)
 #   {"azione": "pubblica-produzione", "approvata_da": "..."}   mette online il nuovo sito su treart-evolution.com;
 #       la prima volta archivia i file di WordPress fuori da public_html (database intatto)
 #   {"azione": "ripristina-wordpress", "approvata_da": "...", "archivio": "wordpress-archiviato-..."}
@@ -114,6 +115,50 @@ controlla_da_fuori() {  # come risponde il sito visto da GitHub (solo informativ
   rm -f "$pagina"
 }
 
+controlla_crawler() {  # sola lettura: codici HTTP del sito per i crawler dei motori e degli assistenti AI
+  # Le richieste partono da GitHub, non dagli indirizzi veri dei crawler: un 403 o un 202 a Googlebot o Bingbot
+  # può dipendere dal fatto che SiteGround verifica l'origine; per i crawler AI il filtro è di solito sul nome.
+  local ua nome url code tmp
+  tmp=$(mktemp)
+  log "== Come risponde https://$DOM ai crawler (visto da GitHub, sola lettura) =="
+  for url in "https://$DOM/" "https://$DOM/chi-siamo/" "https://$DOM/robots.txt" "https://$DOM/llms.txt" "https://$DOM/sitemap.xml"; do
+    log "-- $url"
+    while IFS='|' read -r nome ua; do
+      [ -n "$nome" ] || continue
+      code=$(curl -sS -m 30 -A "$ua" -o "$tmp" -w '%{http_code}' "$url" 2>/dev/null || echo 000)
+      local nota=""
+      case "$url" in
+        */robots.txt) grep -q 'GPTBot' "$tmp" 2>/dev/null && nota="robots.txt con i crawler AI" ;;
+        */llms.txt) head -c 200 "$tmp" 2>/dev/null | grep -q '^# Treart Evolution' && nota="llms.txt corretto" ;;
+        */sitemap.xml) nota="$(grep -c '<loc>' "$tmp" 2>/dev/null || echo 0) indirizzi" ;;
+        *) grep -q 'application/ld+json' "$tmp" 2>/dev/null && nota="pagina con dati strutturati" ;;
+      esac
+      [ "$code" = "202" ] && nota="verifica anti-bot di SiteGround (pagina di controllo, non il contenuto)"
+      [ "$code" = "403" ] && nota="BLOCCATO"
+      log "   $(printf '%-18s' "$nome") HTTP $code  ${nota}"
+    done <<'EOF_UA'
+browser|Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+curl|curl/8.5.0
+Googlebot|Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)
+Bingbot|Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0.1938.76 Safari/537.36
+GPTBot|Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.2; +https://openai.com/gptbot
+OAI-SearchBot|Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot
+ChatGPT-User|Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot
+ClaudeBot|Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)
+Claude-SearchBot|Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-SearchBot/1.0; +https://www.anthropic.com)
+Claude-User|Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +https://www.anthropic.com)
+PerplexityBot|Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)
+Perplexity-User|Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)
+Applebot|Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)
+meta-externalagent|meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)
+facebookexternalhit|facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)
+Amazonbot|Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_1) AppleWebKit/600.2.5 (KHTML, like Gecko) Version/8.0.2 Safari/600.2.5 (Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot)
+CCBot|CCBot/2.0 (https://commoncrawl.org/faq/)
+EOF_UA
+  done
+  rm -f "$tmp"
+}
+
 approvazione() {  # le azioni che cambiano il sito pubblico richiedono approvata_da
   local a
   a=$(jq -r '.approvata_da // empty' "$1")
@@ -198,6 +243,9 @@ for f in "${RICHIESTE[@]}"; do
       log "== Copia dell'ultimo backup completo dove si vede dal File Manager di SiteGround =="
       ssh_sg "bash -s -- copia-backup '$DOM'" < .github/scripts/sito-attuale-remoto.sh 2>&1 | grep -v '^Warning: Permanently added' | tee -a "$REPORT"
       [ "${PIPESTATUS[0]}" -eq 0 ] || stato=1
+      ;;
+    controlla-crawler)
+      controlla_crawler
       ;;
     prova-pubblicazione)
       log "== Prova del passaggio di $DOM al nuovo sito (sola lettura, nessuna modifica) =="
