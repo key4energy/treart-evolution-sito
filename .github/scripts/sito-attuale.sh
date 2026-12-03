@@ -125,7 +125,8 @@ controlla_crawler() {  # sola lettura: codici HTTP del sito per i crawler dei mo
     log "-- $url"
     while IFS='|' read -r nome ua; do
       [ -n "$nome" ] || continue
-      code=$(curl -sS -m 30 -A "$ua" -o "$tmp" -w '%{http_code}' "$url" 2>/dev/null || echo 000)
+      : > "$tmp"
+      code=$(curl -sS -m 30 -A "$ua" -o "$tmp" -w '%{http_code}' "$url" 2>/dev/null) || code="${code:-000}"
       local nota=""
       case "$url" in
         */robots.txt) grep -q 'GPTBot' "$tmp" 2>/dev/null && nota="robots.txt con i crawler AI" ;;
@@ -135,6 +136,7 @@ controlla_crawler() {  # sola lettura: codici HTTP del sito per i crawler dei mo
       esac
       [ "$code" = "202" ] && nota="verifica anti-bot di SiteGround (pagina di controllo, non il contenuto)"
       [ "$code" = "403" ] && nota="BLOCCATO"
+      [ "$code" = "000" ] && nota="nessuna risposta (connessione interrotta dal server: SiteGround filtra le richieste che gli sembrano automatiche)"
       log "   $(printf '%-18s' "$nome") HTTP $code  ${nota}"
     done <<'EOF_UA'
 browser|Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
