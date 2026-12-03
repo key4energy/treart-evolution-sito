@@ -46,6 +46,8 @@ a:hover{color:var(--green-deep)}
 .skip:focus{top:12px; color:var(--white)}
 .wrap{max-width:1240px; margin-inline:auto; padding-left:max(clamp(16px, 4vw, 40px), env(safe-area-inset-left, 0px)); padding-right:max(clamp(16px, 4vw, 40px), env(safe-area-inset-right, 0px))}
 .muted{color:var(--grey)}
+.holiday{color:var(--green-ink); font-weight:600}
+.sec--dark .holiday, .ftr .holiday{color:var(--green)}
 .small{font-size:14.5px}
 .tnum{font-variant-numeric:tabular-nums}
 .mt-s{margin-top:12px} .mt-m{margin-top:24px} .mt-l{margin-top:40px}

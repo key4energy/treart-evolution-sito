@@ -16,6 +16,9 @@ const C = {
   pec: "pec@pec.treart-evolution.com",
   addr1: "Via Aurelia Nord 76/1", addr2: "58100 Grosseto (GR)",
   hours: "Lun–ven 8:30–13:00 e 14:00–17:30",
+  // festività: la nota compare sul sito tra «from» e «to»; le date chiuse vanno anche nei dati strutturati (build_hosting.py)
+  holidays: { from: "2026-12-01", to: "2027-01-06", closed: ["2026-12-08", "2026-12-25", "2027-01-01", "2027-01-06"],
+    note: "Festività: chiusi l’8 e il 25 dicembre, l’1 e il 6 gennaio. Negli altri giorni feriali, 24 e 31 dicembre compresi, orari di sempre." },
   // la scheda di Treart su Google Maps e le indicazioni stradali fino alla sede
   maps: `https://www.google.com/maps/search/?api=1&query=${GQUERY}&query_place_id=${GPLACE}`,
   directions: `https://www.google.com/maps/dir/?api=1&destination=${GQUERY}&destination_place_id=${GPLACE}`,
@@ -319,12 +322,12 @@ const GUIDES = {
   },
   "incentivi": {
     cat: "Incentivi", min: 5, icon: "euro",
-    title: "Incentivi 2026: come far pagare allo Stato una parte della tecnologia",
-    short: "Incentivi 2026: voucher, bando camerale e iperammortamento",
-    lead: "Tra ottobre 2026 e gennaio 2027 si aprono o scadono tre opportunità per chi investe in sicurezza, cloud e digitale. Le regole cambiano molto dall’una all’altra: conviene preparare subito il piano di spesa.",
+    title: "Incentivi 2026-2027: come far pagare allo Stato una parte della tecnologia",
+    short: "Incentivi 2026-2027: voucher, bando camerale e iperammortamento",
+    lead: "Per chi investe in sicurezza, cloud e digitale ci sono tre strumenti: il voucher del Ministero, aperto fino al 20 gennaio 2027, l’iperammortamento fino al 2028 e il bando della Camera di commercio, chiuso il 10 novembre 2026 e da tenere d’occhio per il 2027. Le regole cambiano molto dall’uno all’altro: conviene preparare subito il piano di spesa.",
     blocks: [
       ["Voucher Cloud & Cybersecurity", "Contributo del Ministero delle imprese per PMI e lavoratori autonomi: copre il 50% della spesa, fino a 20.000 € (piano da 40.000 €); il piano minimo è di 4.000 €. Finanzia firewall, antivirus avanzati, backup e VPN in cloud, centralini virtuali, gestionali, CRM ed e-commerce in cloud; configurazione e assistenza fino al 30% del piano. Servono una connessione di almeno 30 Mbps, PEC e firma digitale, e i fornitori devono essere iscritti nell’elenco del Ministero. Domande precompilabili dal 20 ottobre 2026 e da inviare dal 10 novembre 2026 al 20 gennaio 2027, in ordine di arrivo fino a esaurimento dei 150 milioni."],
-      ["Bando Doppia Transizione 2026, Camera di commercio della Maremma e del Tirreno", "Per micro, piccole e medie imprese con sede o unità locale nelle province di Grosseto o Livorno: 60% delle spese al netto dell’IVA, fino a 5.000 € per le tecnologie (cybersecurity, continuità operativa, cloud, software gestionali) e fino a 2.000 € per consulenza e formazione. Investimento minimo 2.000 €. Le spese devono essere già fatturate e pagate quando presenti la domanda, entro il 10 novembre 2026 alle 23:59. Esclusi PC e telefoni, siti aziendali e pubblicità online; non si cumula con altri aiuti pubblici."],
+      ["Bando Doppia Transizione 2026, Camera di commercio della Maremma e del Tirreno (chiuso il 10 novembre 2026)", "Chiuso: le domande si potevano presentare fino al 10 novembre 2026. Lo lasciamo qui perché la Camera di commercio lo ripropone di anno in anno e le regole sono queste. Era per micro, piccole e medie imprese con sede o unità locale nelle province di Grosseto o Livorno: 60% delle spese al netto dell’IVA, fino a 5.000 € per le tecnologie (cybersecurity, continuità operativa, cloud, software gestionali) e fino a 2.000 € per consulenza e formazione. Investimento minimo 2.000 €. Le spese devono essere già fatturate e pagate quando presenti la domanda, entro il 10 novembre 2026 alle 23:59. Esclusi PC e telefoni, siti aziendali e pubblicità online; non si cumula con altri aiuti pubblici."],
       ["Iperammortamento", "Per gli investimenti dal 1° gennaio 2026 al 30 settembre 2028 in beni 4.0, tra cui software di cybersecurity, il costo si ammortizza con una maggiorazione del 180% fino a 2,5 milioni. Vale per chi ha reddito d’impresa (esclusi forfettari e professionisti) e serve una comunicazione preventiva al GSE prima dell’acquisto."],
     ],
     body: [],
@@ -401,7 +404,8 @@ const PROBLEMS = [
 
 const DEADLINES = [
   { id: "cciaa", end: "2026-11-10T23:59:00", label: "10 novembre 2026", title: "Bando Doppia Transizione", text: "La Camera di commercio copre il 60% delle spese digitali, fino a 5.000 €. Le spese vanno pagate prima della domanda.", to: "incentivi", cta: "Scopri come",
-    tick: "<b>Bando Camera di commercio</b>: 60% fino a 5.000 €, domande entro il 10 novembre", short: "<b>Bando CCIAA</b> entro il 10/11" },
+    tick: "<b>Bando Camera di commercio</b>: 60% fino a 5.000 €, domande entro il 10 novembre", short: "<b>Bando CCIAA</b> entro il 10/11",
+    after: "Chiuso il 10 novembre", textAfter: "Il bando 2026 della Camera di commercio si è chiuso il 10 novembre. Se verrà riproposto nel 2027, conviene avere il piano di spesa già pronto: intanto resta aperto il voucher del Ministero.", ctaAfter: "Vedi gli incentivi aperti" },
   { id: "voucher", start: "2026-11-10T12:00:00", end: "2027-01-20T12:00:00", label: "Dal 10 novembre 2026", title: "Voucher Cloud & Cybersecurity", text: "Il Ministero copre il 50% della spesa, fino a 20.000 €. Le domande si inviano in ordine di arrivo.", to: "incentivi", cta: "Verifica se puoi",
     tick: "<b>Voucher Cloud & Cybersecurity</b>: 50% fino a 20.000 €, domande dal 10 novembre", short: "<b>Voucher cloud</b> dal 10/11" },
   { id: "nis2", end: "2026-10-31T23:59:00", label: "31 ottobre 2026", title: "NIS2", text: "Le aziende obbligate devono avere operative le misure di sicurezza, e chiederanno garanzie ai fornitori.", to: "nis2", cta: "Verifica se ti riguarda",

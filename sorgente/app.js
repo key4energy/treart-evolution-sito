@@ -239,9 +239,23 @@ function dlBadge(d) {
   const st = dlState(d);
   if (st === "past") return { txt: d.after || "Chiuso", soft: true };
   if (d.noCount) return { txt: "", soft: false };
+  // nelle pagine preparate per i motori di ricerca (prerender.cjs) niente conteggi dei giorni: invecchierebbero tra una pubblicazione e l'altra
+  if (window.__prerender) return { txt: "", soft: false };
   if (st === "soon") { const n = daysTo(d.start); return { txt: n <= 1 ? "si apre domani" : `si apre tra ${n} giorni`, soft: false }; }
   const n = daysTo(d.end);
   return { txt: n <= 0 ? "ultimo giorno" : n === 1 ? "manca 1 giorno" : `mancano ${n} giorni`, soft: false };
+}
+
+/* ---------- festività ---------- */
+function holidayNote() {
+  const h = C.holidays;
+  if (!h) return "";
+  const oggi = new Date().toISOString().slice(0, 10);
+  return oggi >= h.from && oggi <= h.to ? h.note : "";
+}
+function holidayHtml(cls) {
+  const n = holidayNote();
+  return n ? `<p class="${cls || "muted"} holiday">${n}</p>` : "";
 }
 
 /* ---------- stato condiviso tra le pagine ---------- */
@@ -383,7 +397,7 @@ function renderDrawer() {
       ${waBtn("Ciao, vorrei informazioni sui vostri servizi.", "Scrivici su WhatsApp", "btn btn--wa btn--lg")}
       <a class="btn btn--ghost btn--lg" href="${C.telHref}">${ic("phone")}Chiama lo ${C.tel}</a>
       <button class="btn btn--ghost btn--lg" type="button" data-open="search">${ic("search")}Cerca nel sito</button>
-      <p class="muted">${C.hours}</p>
+      <p class="muted">${C.hours}</p>${holidayHtml("muted")}
     </div>
   </div>`;
 }
@@ -432,7 +446,7 @@ function renderFooter() {
         <a href="${waHref(WA_GENERIC)}" target="_blank" rel="noopener">WhatsApp ${C.tel}</a>
         <a href="mailto:${C.email}">${C.email}</a>
         <span>PEC ${C.pec}</span>
-        <span>${C.hours}</span></address></div>
+        <span>${C.hours}</span>${holidayNote() ? `<span class="holiday">${holidayNote()}</span>` : ""}</address></div>
     </div>
     <div class="ftr__bottom">
       <span>© ${y} Treart Evolution S.r.l. con socio unico · C.F. e P. IVA ${C.piva} · REA GR-${C.rea} · Cap. soc. ${C.cap} i.v.<br>Tutti i prezzi indicati sono IVA esclusa.</span>

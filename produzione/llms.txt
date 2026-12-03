@@ -15,7 +15,7 @@ Treart Evolution è il partner IT delle aziende: un solo referente per computer,
 - Formule di assistenza a canone (IVA esclusa): Essenziale 200 € al mese (fino a 20 postazioni); Business 500 € al mese (fino a 20 postazioni); Completa 800 € al mese (fino a 30 postazioni); interventi singoli 50 € l'ora presso la sede del cliente, 36 € l'ora nella sede di Treart Evolution
 - Partner ufficiali: 3CX (Bronze Partner), WatchGuard (Partner)
 - Squadra: Fabio Di Cesare (Amministratore Unico), Melissa Pericci (Responsabile amministrativa), Niccolò Maffei (Responsabile reparto web), Emanuele Crolli (Responsabile assistenza tecnica e networking)
-- Clienti e lavori: Sito, giornale e informatica per la Federazione Italiana Panificatori, informatica e siti per Legambiente, Wi-Fi per hotel, firewall e centralini VoIP: alcuni lavori di Treart Evolution in tutta Italia.
+- Clienti e lavori: Informatica e sito per la Federazione Italiana Panificatori, reti e siti per Legambiente, Wi-Fi per hotel, firewall e centralini VoIP: lavori di Treart Evolution in tutta Italia.
 - Sito: https://treart-evolution.com/ · Facebook: https://www.facebook.com/treartevolution/ · Instagram: https://www.instagram.com/treart.evolution/ · LinkedIn: https://www.linkedin.com/company/treart-evolution/ · Google Maps: https://www.google.com/maps/search/?api=1&query=Treart+Evolution+Grosseto&query_place_id=ChIJGQCWuPawKRMR8biuNijPz9s
 - Testi completi di tutte le pagine: https://treart-evolution.com/llms-full.txt
 
@@ -37,7 +37,7 @@ Treart Evolution è il partner IT delle aziende: un solo referente per computer,
 ## Azienda, formule e contatti
 
 - [Chi siamo](https://treart-evolution.com/chi-siamo/): Treart Evolution è il partner IT delle aziende, con sede a Grosseto e clienti in tutta Italia: assistenza informatica, sicurezza, reti, telefonia e web.
-- [Progetti realizzati](https://treart-evolution.com/progetti/): Sito, giornale e informatica per la Federazione Italiana Panificatori, informatica e siti per Legambiente, Wi-Fi per hotel, firewall e centralini VoIP: alcuni lavori di Treart Evolution in tutta Italia.
+- [Progetti realizzati](https://treart-evolution.com/progetti/): Informatica e sito per la Federazione Italiana Panificatori, reti e siti per Legambiente, Wi-Fi per hotel, firewall e centralini VoIP: lavori di Treart Evolution in tutta Italia.
 - [Settori: hotel, studi, negozi, agricoltura, industria](https://treart-evolution.com/settori/): Soluzioni IT pensate per hotel e agriturismi, studi professionali, negozi, aziende agricole e industria, in tutta Italia.
 - [Formule di assistenza IT a canone](https://treart-evolution.com/formule/): Assistenza informatica a canone mensile fisso, da 200 € al mese: formule Essenziale, Business e Completa per le aziende di tutta Italia.
 - [Servizi IT per aziende, da Grosseto in tutta Italia](https://treart-evolution.com/servizi/): Assistenza IT, sicurezza, reti e connettività, telefonia e web: dodici servizi per le aziende di tutta Italia, seguiti da un solo referente.
@@ -48,7 +48,7 @@ Treart Evolution è il partner IT delle aziende: un solo referente per computer,
 
 ## Guide (normative, incentivi, sicurezza)
 
-- [Incentivi 2026: come far pagare allo Stato una parte della tecnologia](https://treart-evolution.com/incentivi/): Tra ottobre 2026 e gennaio 2027 si aprono o scadono tre opportunità per chi investe in sicurezza, cloud e digitale.
+- [Incentivi 2026-2027: come far pagare allo Stato una parte della tecnologia](https://treart-evolution.com/incentivi/): Per chi investe in sicurezza, cloud e digitale ci sono tre strumenti: il voucher del Ministero, aperto fino al 20 gennaio 2027, l’iperammortamento fino al 2028 e il bando della Camera di commercio, chiuso il 10 novembre 2026 e da tenere d’occhio per il 2027.
 - [NIS2: perché riguarda anche le piccole aziende che lavorano per le grandi](https://treart-evolution.com/nis2/): Le aziende nell’elenco NIS devono avere operative le misure di sicurezza di base entro ottobre 2026; da lì l’Agenzia per la cybersicurezza nazionale passa ai controlli.
 - [Spegnimento del rame: cosa succede al tuo telefono, all’allarme e al POS](https://treart-evolution.com/spegnimento-rame/): Entro il 2028 è previsto lo spegnimento di circa 6.800 centrali in rame.
 - [Ransomware: perché il backup è l’unica assicurazione che funziona](https://treart-evolution.com/ransomware/): Un ransomware blocca i file e chiede un riscatto, e pagare non garantisce di riaverli.

@@ -30,6 +30,8 @@ async function pagina(browser, tok) {
     return r.fulfill({ status: 200, body: indice, contentType: 'text/html; charset=utf-8' });
   });
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1:8765)/, (r) => r.abort());
+  // le pagine per i motori di ricerca non mostrano i conteggi dei giorni alle scadenze (vedi dlBadge in app.js)
+  await ctx.addInitScript(() => { window.__prerender = true; });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errori.push(String(e)));
   await page.goto(ORIGIN + (tok === 'home' ? '/' : `/${tok}/`), { waitUntil: 'load' });

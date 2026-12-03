@@ -73,7 +73,7 @@ function contactSection(o = {}) {
       <h2>${title}</h2>
       <p class="lead">${text || `Raccontaci cosa ti serve: ti rispondiamo entro ${t(C.reply)} con un preventivo o una data per il sopralluogo.`}</p>
       <div class="channels">
-        <a class="channel" href="${C.telHref}">${icDot("phone")}<span><b>${C.tel}</b><span>${C.hours}</span></span></a>
+        <a class="channel" href="${C.telHref}">${icDot("phone")}<span><b>${C.tel}</b><span>${C.hours}${holidayNote() ? ` · ${holidayNote()}` : ""}</span></span></a>
         <a class="channel" href="${waHref(svc ? svc.wa : WA_GENERIC)}" target="_blank" rel="noopener">${icDot("chat")}<span><b>${waSoft()}</b><span>${C.tel} · anche con foto e documenti</span></span></a>
         <a class="channel" href="mailto:${C.email}">${icDot("mail")}<span><b>${C.email}</b><span>Per capitolati e richieste dettagliate</span></span></a>
         <a class="channel" href="${C.maps}" target="_blank" rel="noopener">${icDot("pin")}<span><b>${C.addr1}</b><span>${C.addr2} · apri in Google Maps</span></span></a>
@@ -205,8 +205,9 @@ function stage() {
 }
 function dlCard(d) {
   const b = dlBadge(d);
+  const past = dlState(d) === "past";
   return `<article class="dl"><div class="dl__date"><span>${d.label}</span>${b.txt ? `<span class="dl__left${b.soft ? " dl__left--soft" : ""}">${b.txt}</span>` : ""}</div>
-    <div class="dl__body"><h3>${d.title}</h3><p>${d.text}</p><a class="more" href="#${d.to}">${d.cta} ${ic("arrow-right")}</a></div></article>`;
+    <div class="dl__body"><h3>${d.title}</h3><p>${past && d.textAfter ? d.textAfter : d.text}</p><a class="more" href="#${d.to}">${past && d.ctaAfter ? d.ctaAfter : d.cta} ${ic("arrow-right")}</a></div></article>`;
 }
 
 /* ---------- home ---------- */
@@ -467,7 +468,7 @@ route("chi-siamo", {
 });
 route("progetti", {
   title: () => "Progetti realizzati | Treart Evolution",
-  desc: () => "Sito, giornale e informatica per la Federazione Italiana Panificatori, informatica e siti per Legambiente, Wi-Fi per hotel, firewall e centralini VoIP: alcuni lavori di Treart Evolution in tutta Italia.",
+  desc: () => "Informatica e sito per la Federazione Italiana Panificatori, reti e siti per Legambiente, Wi-Fi per hotel, firewall e centralini VoIP: lavori di Treart Evolution in tutta Italia.",
   nav: () => "chi-siamo",
   render: () => ph({ cr: [["Progetti"]], eyebrow: "Progetti", title: "Alcuni lavori realizzati.", lead: "Clienti che seguiamo ogni giorno e progetti nati da un problema concreto: qui raccontiamo cosa abbiamo fatto e cosa è cambiato.", light: true, e: true })
     + `<section class="sec"><div class="wrap">${casesHtml()}</div></section>`
@@ -492,11 +493,11 @@ route("contatti", {
         <a class="action" href="#assistenza">${ic("headset")}<b>Sono già cliente</b><span>Apri una richiesta di assistenza</span></a>
       </div></div></section>`
     + `<section class="sec sec--paper"><div class="wrap">${secHead("Tutti i canali", "Telefono, WhatsApp, email o di persona.")}<div class="ch-grid">
-        ${chCard("phone", "Telefono", C.tel, C.hours + ".", `<a class="btn btn--primary btn--sm" href="${C.telHref}">Chiama</a><button class="btn btn--ghost btn--sm" type="button" data-copy="${C.telIntl}"><span data-label>Copia il numero</span></button>`)}
+        ${chCard("phone", "Telefono", C.tel, C.hours + "." + (holidayNote() ? " " + holidayNote() : ""), `<a class="btn btn--primary btn--sm" href="${C.telHref}">Chiama</a><button class="btn btn--ghost btn--sm" type="button" data-copy="${C.telIntl}"><span data-label>Copia il numero</span></button>`)}
         ${chCard("chat", "WhatsApp", C.tel, "Scrivici quando vuoi: rispondiamo in orario d’ufficio. Puoi mandarci foto e documenti.", `<a class="btn btn--primary btn--sm" href="${waHref(WA_GENERIC)}" target="_blank" rel="noopener">Apri WhatsApp</a>`, QR.wa)}
         ${chCard("mail", "Email", C.email, "Per capitolati, documenti e richieste dettagliate.", `<a class="btn btn--primary btn--sm" href="mailto:${C.email}">Scrivi un’email</a><button class="btn btn--ghost btn--sm" type="button" data-copy="${C.email}"><span data-label>Copia l’indirizzo</span></button>`)}
         ${chCard("stamp", "PEC", C.pec, "Per le comunicazioni ufficiali.", `<button class="btn btn--ghost btn--sm" type="button" data-copy="${C.pec}"><span data-label>Copia l’indirizzo</span></button>`)}
-        ${chCard("pin", "Sede", `${C.addr1}<br>${C.addr2}`, C.hours + ".", `<a class="btn btn--primary btn--sm" href="${C.directions}" target="_blank" rel="noopener">Indicazioni stradali</a><button class="btn btn--ghost btn--sm" type="button" data-copy="${C.addr1}, ${C.addr2}"><span data-label>Copia l’indirizzo</span></button>`)}
+        ${chCard("pin", "Sede", `${C.addr1}<br>${C.addr2}`, C.hours + "." + (holidayNote() ? " " + holidayNote() : ""), `<a class="btn btn--primary btn--sm" href="${C.directions}" target="_blank" rel="noopener">Indicazioni stradali</a><button class="btn btn--ghost btn--sm" type="button" data-copy="${C.addr1}, ${C.addr2}"><span data-label>Copia l’indirizzo</span></button>`)}
       </div><p class="small muted mt-m">Seguici anche su <a href="${C.facebook}" target="_blank" rel="noopener">Facebook</a>, <a href="${C.instagram}" target="_blank" rel="noopener">Instagram</a> e <a href="${C.linkedin}" target="_blank" rel="noopener">LinkedIn</a>.</p></div></section>`
     + `<section class="sec sec--tight"><div class="wrap"><div class="note note--qr">${QR.vcard}<p><b>Salva il nostro contatto.</b> Inquadra il codice con la fotocamera del telefono: numero, email e indirizzo vanno in rubrica in un attimo.</p>
         <button class="btn btn--ghost btn--sm" type="button" data-copy="${esc(VCARD_TEXT)}">${ic("copy")}<span data-label>Copia tutti i contatti</span></button></div></div></section>`
@@ -657,7 +658,7 @@ route("assistenza", {
         <div>${icDot("monitor")}<h3>Assistenza remota</h3><p>Durante la telefonata ti diciamo come avviare il collegamento con TeamViewer o Iperius Remote, solo con il tuo consenso.</p></div>
       </div></div></section>`
     + `<section class="sec sec--paper sec--tight"><div class="wrap art"><div class="panel"><h2 style="font-size:clamp(22px,2.4vw,28px)">Apri una richiesta di assistenza</h2>${supportForm()}</div>
-        <aside class="aside"><div class="aside-card"><h3>Orari dell’assistenza</h3><p>${C.hours}.</p><p><b>Intervento entro ${C.reply}</b> dalla richiesta.</p><p>Fuori orario: reperibilità secondo i servizi previsti dal tuo contratto di assistenza.</p></div>
+        <aside class="aside"><div class="aside-card"><h3>Orari dell’assistenza</h3><p>${C.hours}.</p>${holidayHtml("")}<p><b>Intervento entro ${C.reply}</b> dalla richiesta.</p><p>Fuori orario: reperibilità secondo i servizi previsti dal tuo contratto di assistenza.</p></div>
         <div class="aside-card aside-card--light"><h3>Per fare prima</h3><ul class="does does--one">${["Annota il messaggio di errore, o fai una foto dello schermo", "Indica quale computer o apparato ha il problema", "Se puoi, tieni a portata di mano il telefono vicino al PC"].map((x) => `<li>${ic("check")}<span>${x}</span></li>`).join("")}</ul></div></aside></div></section>`,
   after: (m) => {
     const f = $("#f-as", m), al = $("#as-alert", m);
