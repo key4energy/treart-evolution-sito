@@ -72,7 +72,7 @@ Perché il sito venga trovato e citato anche da ChatGPT, Gemini, Claude, Copilot
 - La descrizione dell'azienda (`DESC_AZIENDA` in `build_hosting.py`) è la stessa della scheda Google e della Pagina Facebook: va tenuta uguale ovunque.
 - **Controllo dei crawler**: richiesta `{"azione": "controlla-crawler"}` in `manutenzione/richieste/` (sola lettura): dal server di GitHub chiede home, Chi siamo, robots.txt, llms.txt e mappa del sito con i nomi dei crawler di Google, Bing, OpenAI, Anthropic, Perplexity, Apple, Meta, Amazon e Common Crawl e riporta i codici HTTP.
 - Le pagine preparate per i motori non contengono i conteggi dei giorni alle scadenze («mancano N giorni»): li vedono solo i visitatori, calcolati dal browser (`window.__prerender` in `prerender.cjs`, `dlBadge` in `app.js`). Le scadenze passate mostrano il testo `textAfter` della voce in `DEADLINES`.
-- **Festività** (`C.holidays` in `content.js`): tra `from` e `to` il sito mostra la nota con le chiusure (contatti, assistenza, piè di pagina, cassetto dei contatti) e i giorni chiusi finiscono nei dati strutturati come `specialOpeningHoursSpecification`. Ogni anno vanno aggiornate le date.
+- **Festività** (`C.holidays` in `content.js`): tra `from` e `to` il sito mostra la nota con le chiusure (contatti, assistenza, piè di pagina, cassetto dei contatti) e i giorni chiusi finiscono nei dati strutturati come `specialOpeningHoursSpecification`. Un intervallo di giorni si scrive `"2026-12-24/2027-01-06"`. Ogni anno vanno aggiornate le date.
 
 ## Immagini dei post social
 

@@ -86,7 +86,7 @@ ORARI = [
 ]
 # giorni di chiusura (festività) letti da content.js: nei dati strutturati solo quelli ancora da venire
 _hol = re.search(r'closed: \[([^\]]*)\]', open(os.path.join(HERE, 'content.js'), encoding='utf-8').read())
-CHIUSURE = re.findall(r'"(\d{4}-\d{2}-\d{2})"', _hol.group(1)) if _hol else []
+CHIUSURE = [(g.split('/')[0], g.split('/')[-1]) for g in re.findall(r'"(\d{4}-\d{2}-\d{2}(?:/\d{4}-\d{2}-\d{2})?)"', _hol.group(1))] if _hol else []
 TEAM = [(m.group(1), m.group(2)) for m in re.finditer(r'\{ name: "([^"]+)", role: "([^"]+)" \}', open(os.path.join(HERE, 'content.js'), encoding='utf-8').read())]
 assert TEAM and TEAM[0][0] == 'Fabio Di Cesare', 'squadra non letta da content.js'
 ARGOMENTI = ['Assistenza informatica aziendale', 'Sicurezza informatica', 'Firewall', 'Backup e ripristino dei dati', 'Protezione dai ransomware',
@@ -284,8 +284,8 @@ def nodo_azienda():
         'hasMap': MAPS,
         'areaServed': AREA,
         'openingHoursSpecification': ORARI,
-        'specialOpeningHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'validFrom': g, 'validThrough': g, 'opens': '00:00', 'closes': '00:00'}
-                                            for g in CHIUSURE if g >= OGGI],
+        'specialOpeningHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'validFrom': da, 'validThrough': a, 'opens': '00:00', 'closes': '00:00'}
+                                            for da, a in CHIUSURE if a >= OGGI],
         'contactPoint': [
             {'@type': 'ContactPoint', 'contactType': 'customer service', 'telephone': cval('telIntl'), 'email': cval('email'),
              'availableLanguage': ['Italian'], 'areaServed': 'IT', 'hoursAvailable': ORARI},

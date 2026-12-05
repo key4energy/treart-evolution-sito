@@ -1,32 +1,127 @@
 [
-  {"file": "dicembre-01-feste.png", "occhiello": "Orari delle feste", "titolo": "Aperti quasi sempre.\n*Chiusi solo nei festivi.*", "titolo_px": 84,
-   "punti": ["8 e 25 dicembre: chiusi", "1 e 6 gennaio: chiusi", "24 e 31 dicembre: aperti, orari di sempre", "Feriali 8:30–13:00 e 14:00–17:30"],
-   "didascalia": "0564 176 8249 · anche WhatsApp"},
-  {"file": "dicembre-01-feste-1200x900.png", "formato": "1200x900", "occhiello": "Orari delle feste", "titolo": "Aperti quasi sempre.\n*Chiusi solo nei festivi.*", "titolo_px": 76,
-   "punti": ["8 e 25 dicembre, 1 e 6 gennaio: chiusi", "24 e 31 dicembre: aperti, orari di sempre"], "punti_px": 34,
-   "didascalia": "0564 176 8249 · anche WhatsApp"},
-  {"file": "dicembre-02-truffe-email.png", "occhiello": "Consiglio pratico", "titolo": "Email truffa\n*di dicembre.*",
-   "punti": ["Il pacco fermo in dogana", "La fattura in allegato", "Il fornitore che cambia IBAN"],
-   "didascalia": "Prima di pagare, telefona"},
-  {"file": "dicembre-03-voip-feste.png", "occhiello": "Centralino VoIP", "titolo": "Le feste si impostano\n*una volta sola.*", "titolo_px": 80,
-   "punti": ["Messaggio di chiusura nei festivi", "Deviazione a chi è reperibile", "Il numero dell’ufficio sullo smartphone"],
-   "didascalia": "Partner 3CX"},
-  {"file": "dicembre-04-wifi-hotel.png", "occhiello": "Wi-Fi per hotel", "titolo": "A camere vuote\n*si rifà la rete.*",
-   "punti": ["Access point in ogni zona", "Rete ospiti separata", "Gestione centralizzata", "Linea Internet all’altezza"],
-   "didascalia": "Sopralluogo gratuito"},
-  {"file": "dicembre-05-prima-delle-ferie.png", "occhiello": "Consiglio pratico", "titolo": "Prima delle ferie,\n*cinque controlli.*", "titolo_px": 84,
-   "punti": ["Backup riuscito, copia fuori sede", "Aggiornamenti fatti", "Accessi da remoto solo con VPN", "Numero dell’assistenza a vista", "Risposta automatica senza dettagli"], "punti_px": 34,
-   "didascalia": "Dieci minuti, prima di chiudere"},
-  {"file": "dicembre-06-auguri.png", "occhiello": "Buone feste", "titolo": "Buon Natale\n*da Treart Evolution.*", "titolo_px": 80,
-   "punti": ["Aperti il 24 e il 31 dicembre", "Chiusi il 25 dicembre, l’1 e il 6 gennaio", "0564 176 8249, anche WhatsApp"],
-   "didascalia": "Grazie per il 2026"},
-  {"file": "dicembre-06-auguri-1200x900.png", "formato": "1200x900", "occhiello": "Buone feste", "titolo": "Buon Natale\n*da Treart Evolution.*", "titolo_px": 72,
-   "punti": ["Aperti il 24 e il 31 dicembre", "Chiusi il 25 dicembre, l’1 e il 6 gennaio"], "punti_px": 34,
-   "didascalia": "Grazie per il 2026"},
-  {"file": "dicembre-07-budget-2027.png", "occhiello": "Budget IT 2027", "titolo": "Tre domande\n*prima di decidere.*", "titolo_px": 84,
-   "punti": ["Quanto costa un’ora di fermo?", "Chi ripristina i dati entro domani?", "Tutti sanno chi chiamare?"],
-   "didascalia": "Formule da 200 € al mese"},
-  {"file": "dicembre-08-buon-anno.png", "occhiello": "Buon anno", "titolo": "Buon 2027\n*da Treart Evolution.*", "titolo_px": 80,
-   "punti": ["Oggi aperti con gli orari di sempre", "Chiusi l’1 e il 6 gennaio", "Riapriamo lunedì 4 gennaio"],
-   "didascalia": "Un solo numero: 0564 176 8249"}
+ {
+  "file": "dicembre-01-feste.png",
+  "occhiello": "Orari delle feste",
+  "titolo": "Aperti fino al 23 dicembre.\n*Chiusi dal 24 al 6 gennaio.*",
+  "titolo_px": 74,
+  "punti": [
+   "Chiusi martedì 8 dicembre",
+   "Dal 24 dicembre al 6 gennaio: chiusi",
+   "Riapriamo giovedì 7 gennaio",
+   "Feriali 8:30–13:00 e 14:00–17:30"
+  ],
+  "didascalia": "0564 176 8249 · anche WhatsApp"
+ },
+ {
+  "file": "dicembre-01-feste-1200x900.png",
+  "formato": "1200x900",
+  "occhiello": "Orari delle feste",
+  "titolo": "Aperti fino al 23 dicembre.\n*Chiusi dal 24 al 6 gennaio.*",
+  "titolo_px": 68,
+  "punti": [
+   "Chiusi l’8 dicembre e dal 24 dicembre al 6 gennaio",
+   "Riapriamo giovedì 7 gennaio"
+  ],
+  "punti_px": 32,
+  "didascalia": "0564 176 8249 · anche WhatsApp"
+ },
+ {
+  "file": "dicembre-02-truffe-email.png",
+  "occhiello": "Consiglio pratico",
+  "titolo": "Email truffa\n*di dicembre.*",
+  "punti": [
+   "Il pacco fermo in dogana",
+   "La fattura in allegato",
+   "Il fornitore che cambia IBAN"
+  ],
+  "didascalia": "Prima di pagare, telefona"
+ },
+ {
+  "file": "dicembre-03-voip-feste.png",
+  "occhiello": "Centralino VoIP",
+  "titolo": "Le feste si impostano\n*una volta sola.*",
+  "titolo_px": 80,
+  "punti": [
+   "Messaggio di chiusura nei festivi",
+   "Deviazione a chi è reperibile",
+   "Il numero dell’ufficio sullo smartphone"
+  ],
+  "didascalia": "Partner 3CX"
+ },
+ {
+  "file": "dicembre-04-wifi-hotel.png",
+  "occhiello": "Wi-Fi per hotel",
+  "titolo": "A camere vuote\n*si rifà la rete.*",
+  "punti": [
+   "Access point in ogni zona",
+   "Rete ospiti separata",
+   "Gestione centralizzata",
+   "Linea Internet all’altezza"
+  ],
+  "didascalia": "Sopralluogo gratuito"
+ },
+ {
+  "file": "dicembre-05-prima-delle-ferie.png",
+  "occhiello": "Consiglio pratico",
+  "titolo": "Prima delle ferie,\n*cinque controlli.*",
+  "titolo_px": 84,
+  "punti": [
+   "Backup riuscito, copia fuori sede",
+   "Aggiornamenti fatti",
+   "Accessi da remoto solo con VPN",
+   "Numero dell’assistenza a vista",
+   "Risposta automatica senza dettagli"
+  ],
+  "punti_px": 34,
+  "didascalia": "Dieci minuti, prima di chiudere"
+ },
+ {
+  "file": "dicembre-06-auguri.png",
+  "occhiello": "Buone feste",
+  "titolo": "Buon Natale\n*da Treart Evolution.*",
+  "titolo_px": 80,
+  "punti": [
+   "Chiusi dal 24 dicembre al 6 gennaio",
+   "Riapriamo giovedì 7 gennaio",
+   "0564 176 8249, anche WhatsApp"
+  ],
+  "didascalia": "Grazie per il 2026"
+ },
+ {
+  "file": "dicembre-06-auguri-1200x900.png",
+  "formato": "1200x900",
+  "occhiello": "Buone feste",
+  "titolo": "Buon Natale\n*da Treart Evolution.*",
+  "titolo_px": 72,
+  "punti": [
+   "Chiusi dal 24 dicembre al 6 gennaio",
+   "Riapriamo giovedì 7 gennaio"
+  ],
+  "punti_px": 34,
+  "didascalia": "Grazie per il 2026"
+ },
+ {
+  "file": "dicembre-07-budget-2027.png",
+  "occhiello": "Budget IT 2027",
+  "titolo": "Tre domande\n*prima di decidere.*",
+  "titolo_px": 84,
+  "punti": [
+   "Quanto costa un’ora di fermo?",
+   "Chi ripristina i dati entro domani?",
+   "Tutti sanno chi chiamare?"
+  ],
+  "didascalia": "Formule da 200 € al mese"
+ },
+ {
+  "file": "dicembre-08-buon-anno.png",
+  "occhiello": "Buon anno",
+  "titolo": "Buon 2027\n*da Treart Evolution.*",
+  "titolo_px": 80,
+  "punti": [
+   "Chiusi fino al 6 gennaio",
+   "Riapriamo giovedì 7 gennaio",
+   "Orari di sempre: 8:30–13 e 14–17:30"
+  ],
+  "didascalia": "Un solo numero: 0564 176 8249"
+ }
 ]

@@ -17,8 +17,9 @@ const C = {
   addr1: "Via Aurelia Nord 76/1", addr2: "58100 Grosseto (GR)",
   hours: "Lun–ven 8:30–13:00 e 14:00–17:30",
   // festività: la nota compare sul sito tra «from» e «to»; le date chiuse vanno anche nei dati strutturati (build_hosting.py)
-  holidays: { from: "2026-12-01", to: "2027-01-06", closed: ["2026-12-08", "2026-12-25", "2027-01-01", "2027-01-06"],
-    note: "Festività: chiusi l’8 e il 25 dicembre, l’1 e il 6 gennaio. Negli altri giorni feriali, 24 e 31 dicembre compresi, orari di sempre." },
+  // (chiusure confermate da Fabio il 5 dicembre 2026; un intervallo si scrive "inizio/fine")
+  holidays: { from: "2026-12-01", to: "2027-01-06", closed: ["2026-12-08", "2026-12-24/2027-01-06"],
+    note: "Festività: chiusi l’8 dicembre e dal 24 dicembre al 6 gennaio; riapriamo giovedì 7 gennaio. Le richieste arrivate durante la chiusura vengono prese in carico alla riapertura." },
   // la scheda di Treart su Google Maps e le indicazioni stradali fino alla sede
   maps: `https://www.google.com/maps/search/?api=1&query=${GQUERY}&query_place_id=${GPLACE}`,
   directions: `https://www.google.com/maps/dir/?api=1&destination=${GQUERY}&destination_place_id=${GPLACE}`,
