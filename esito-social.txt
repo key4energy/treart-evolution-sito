@@ -1,0 +1,21 @@
+Social: esecuzione n. 29 del 05/12/2026 10:56 - commit 486b1bb
+
+Richiesta: social/richieste/2026-12-05-1100-facebook-post-2-truffe-email.json
+
+== Post sulla Pagina Facebook ==
+Approvazione: Fabio, stato «Approvato» nel documento «Piano post dicembre 2026 — Treart Evolution» (https://claude.ai/artifact/VK3o77VtTVW6ZCMBfD6k2U), letto il 5 dicembre 2026
+Pagina «Treart Evolution» (id 1759514820948971) · immagine public/social/dicembre-02-truffe-email.png · programmato per il 10/12/2026 alle 09:00 (ora italiana)
+  foto caricata (id 1666310908468010), post programmato
+  post programmati sulla Pagina: 1
+   - 10/12/2026 08:00 UTC  A dicembre le email truffa aumentano. Le tre più comuni:  📦 «Il pacco   (id 1759514820948971_1666310908468010)
+
+Richiesta: social/richieste/2026-12-05-1101-facebook-post-5-prima-delle-ferie.json
+
+== Post sulla Pagina Facebook ==
+Approvazione: Fabio, stato «Approvato» nel documento «Piano post dicembre 2026 — Treart Evolution» (https://claude.ai/artifact/VK3o77VtTVW6ZCMBfD6k2U), letto il 5 dicembre 2026
+Pagina «Treart Evolution» (id 1759514820948971) · immagine public/social/dicembre-05-prima-delle-ferie.png · programmato per il 21/12/2026 alle 09:00 (ora italiana)
+  foto caricata (id 1666310985134669), post programmato
+  post programmati sulla Pagina: 2
+   - 21/12/2026 08:00 UTC  Prima di chiudere per le feste, cinque controlli da dieci minuti:  ✅ B  (id 1759514820948971_1666310985134669)
+   - 10/12/2026 08:00 UTC  A dicembre le email truffa aumentano. Le tre più comuni:  📦 «Il pacco   (id 1759514820948971_1666310908468010)
+Esito complessivo: success
